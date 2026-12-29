@@ -181,7 +181,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offse
   </div>
   <div class="facts">
     <div class="fact"><i class="dot"></i><div><b>Current role</b><span>Business Intelligence Analyst, International Stone Inc. (since Aug 2026)</span></div></div>
-    <div class="fact"><i class="dot"></i><div><b>Core stack</b><span>Python, SQL, PySpark, Power BI, R, Databricks, Snowflake</span></div></div>
+    <div class="fact"><i class="dot"></i><div><b>Core stack</b><span>Python, SQL, PySpark, Power BI, Databricks, Snowflake, Airflow</span></div></div>
     <div class="fact"><i class="dot"></i><div><b>Industries</b><span>Retail & consumer research, finance, stone & construction supply, IT services</span></div></div>
     <div class="fact"><i class="dot"></i><div><b>On GitHub</b><span>30+ documented analytics projects</span></div></div>
   </div>
@@ -189,7 +189,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint);outline-offse
 
 <style>
 #skills{}
-.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
 .sg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .sg h3{font-size:17px;margin-bottom:14px}
 .edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
@@ -256,29 +256,30 @@ document.getElementById('pg').innerHTML=projects.map((p,i)=>`<div class="pc"><di
 
 const jobs=[
  {r:'Business Intelligence Analyst',c:'International Stone Inc.',w:'Aug 2026 – Present',b:[
-  'Built the company\'s single source of customer truth: an Airtable CRM bringing together roughly **3,000 customer, sales and operational records**, then used segmentation and buying-pattern analysis to surface revenue opportunities and steer targeted marketing.',
+  'Built the company\'s single source of customer truth: an Airtable CRM — I designed its data model and brought together roughly **3,000 customer, sales and operational records** — then used customer segmentation and buying-pattern analysis to surface revenue opportunities and steer targeted marketing.',
   'Designed **18 interactive Power BI dashboards** that give leadership one view of sales performance, revenue trends, customer purchasing and inventory for planning and growth decisions.',
-  'Replaced manual financial reporting with Azure-hosted pipelines into Snowflake that validate and reconcile the data automatically — report prep dropped from **3 hours to 1 (67% faster)**, so management sees numbers sooner.',
+  'Replaced manual financial reporting with Azure-hosted data pipelines into Snowflake, with SQL checks that validate and reconcile the data automatically — report prep dropped from **3 hours to 1 (67% faster)**, so management sees numbers sooner.',
   'Own the monthly reconciliation of **850+ bank transactions** between QuickBooks and internal systems: resolving payment mismatches, tracking outstanding receivables and giving the business a clearer picture of cash flow.']},
  {r:'Data Analyst',c:'Rebecca Everlene Trust Company',w:'Jun 2026 – Aug 2026',b:[
-  'Cleaned and standardized operational datasets — handling missing values, removing duplicates, normalizing fields and validating records one by one — so every report ran on consistent data.',
-  'Created **5 Power BI dashboards and Excel reports** that aggregate metrics and track KPIs, helping management measure operational performance and make decisions.']},
+  'Cleaned and standardized operational datasets in Python (Pandas) — handling missing values, removing duplicates, normalizing fields and validating records one by one — so every report ran on consistent data.',
+  'Created **5 Power BI dashboards and Advanced Excel reports** that aggregate metrics and track KPIs, helping management measure operational performance and make decisions.']},
  {r:'Data Analyst',c:'Techcom Solution Pte Ltd.',w:'Nov 2023 – Jul 2024',b:[
   'Turned weekly KPI reporting into standardized Power BI dashboards with period-over-period trends, shrinking the weekly reporting effort from **4 hours to 1 (75% less time)**.',
   'Set up SLA dashboards that flag threshold breaches, variances and exceptions, so service bottlenecks surface early — operational tracking became **20% more efficient**.']},
  {r:'Data Processing Analyst',c:'NielsenIQ',w:'Aug 2022 – Oct 2023',b:[
-  'Wrote Python scripts that merge multiple datasets and validate them record by record, producing 2 recurring reports in **15 minutes instead of 30** — half the processing time.',
-  'Ran recurring ETL jobs for consumer and retail data on Databricks, scheduled through Airflow, applying batch transformations and business rules and checking source against target before loading to the server.',
+  'Wrote Python (Pandas, NumPy) scripts that merge multiple datasets and validate them record by record, producing 2 recurring reports in **15 minutes instead of 30** — half the processing time.',
+  'Ran recurring ETL/ELT pipelines for consumer and retail data in PySpark on Databricks, orchestrated with Apache Airflow, applying data transformations and business rules and checking source against target before loading to MySQL.',
   'Traced data discrepancies with record-level comparisons, reconciliation checks and exception analysis to catch processing errors and keep data accurate.',
   'Worked across teams on troubleshooting, output checks and processing-status tracking to fix data quality issues and hit every scheduled reporting deadline.']},
 ];
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="hd"><div><h3>${esc(j.r)}</h3><div class="co">${esc(j.c)}</div></div><div class="when">${esc(j.w)} · Full-time</div></div><div class="box"><ul>${j.b.map(x=>`<li>${bold(x)}</li>`).join('')}</ul></div></div>`).join('');
 
 const skills=[
- ['Languages & data','Python','Pandas','NumPy','SQL','R','PySpark','MySQL'],
- ['Data engineering','ETL/ELT','Airflow','Databricks','Snowflake','BigQuery','Azure','Data Modeling'],
- ['BI & reporting','Power BI','Tableau','Advanced Excel','Reporting Automation','Validation & Reconciliation'],
- ['Apps & tools','Airtable','Salesforce (learning)','FastAPI','Streamlit','Gemini API','GitHub','Vercel','QuickBooks'],
+ ['Languages & data','Python','Pandas','NumPy','SQL','MySQL','R','PySpark','JavaScript'],
+ ['Data engineering','ETL/ELT','Data Pipelines','Data Transformation','Workflow Orchestration','Apache Airflow','Databricks','Snowflake','Google BigQuery','Microsoft Azure','AWS','Amazon Redshift','Data Modeling'],
+ ['BI & reporting','Power BI','Tableau','Looker / Looker Studio','Google Analytics (GA4)','Advanced Excel','Reporting Automation','KPI Tracking','Data Validation','Data Reconciliation'],
+ ['Analytics methods','Customer Segmentation','Trend Analysis','Variance Analysis','K-Means Clustering','LASSO Regression','ANOVA','Machine Learning'],
+ ['Apps & tools','Airtable','Salesforce','QuickBooks','FastAPI','Gemini API','GitHub','Vercel','AI-Assisted Coding'],
 ];
 document.getElementById('sk').innerHTML=skills.map(([h,...s])=>`<div class="sg"><h3>${esc(h)}</h3><ul class="chips" style="margin:0">${s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
